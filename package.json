@@ -1,0 +1,23 @@
+{
+  "name": "kklmfir-portfolio",
+  "version": "1.0.0",
+  "description": "My personal website - kklmfir.github.io",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kklmfir/kklmfir.github.io.git"
+  },
+  "keywords": ["portfolio", "personal-website"],
+  "author": "Kklmfir",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Kklmfir/kklmfir.github.io/issues"
+  },
+  "homepage": "https://github.com/Kklmfir/kklmfir.github.io#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
