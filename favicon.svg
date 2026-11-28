@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Keefi Almer Firdaus">
+  <rect width="64" height="64" rx="14" fill="#212529"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="11" fill="none" stroke="#6C757D" stroke-width="1.5"/>
+  <text x="32" y="43.5" text-anchor="middle" font-family="Georgia, Cambria, serif" font-size="32" font-weight="700" fill="#F8F9FA">K</text>
+</svg>
