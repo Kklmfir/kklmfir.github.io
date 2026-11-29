@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Alamat utama portofolio. Host mirror (almerkeefi.vercel.app,
+# kklmfir.github.io) menyajikan berkas yang sama dan menandai alamat utama
+# sebagai canonical, sehingga tidak perlu diindeks terpisah.
+Sitemap: https://almerkeefi.my.id/sitemap.xml

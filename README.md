@@ -1,13 +1,54 @@
-# kklmfir.github.io
-  > My personal [website](http://kklmfir.github.io)
+# Portofolio — Keefi Almer Firdaus
 
-### About Me
-<p style="text-align: justify;"> &nbsp;&nbsp; A young man from Bekasi, West Java, Indonesia 🇮🇩 who is passionate about the world of technology 👨‍💻. I usually update my knowledge 💻 🙇‍♂️ about technology or do my hobbies, namely drawing, writing, or dancing when i have free time ✍️. Music is one of my friends 🎧 that i always play in my daily life when there is no formal activity or it is not too busy. I can easily interact with other people even in a new environtment, therefore i can easily adapt, work in a team, communicate easily, but remain thorough and professional 🤓. However, i also need time to be alone so that my energy can recover after activities i do 🧘‍♂️. </p>
+Situs portofolio statis (HTML/CSS/JS murni, tanpa build step). Satu basis kode,
+disajikan dari tiga alamat:
 
-### Stats
-![Anurag's github stats](https://github-readme-stats.vercel.app/api?username=kklmfir&show_icons=true&theme=radical)<br>
+| Alamat | Peran |
+| --- | --- |
+| <https://almerkeefi.my.id/> | **Domain utama** — alamat resmi (`rel="canonical"`, `og:url`, dan `sitemap.xml` menunjuk ke sini) |
+| <https://almerkeefi.vercel.app/> | Deployment Vercel: pemantauan traffic (Web Analytics) & pengaturan proyek |
+| <https://kklmfir.github.io/> | Cadangan dari repositori GitHub, dipakai bila Vercel/domain bermasalah |
 
-#### Contact Me
-[![](https://img.shields.io/badge/Facebook-blue?logo=Facebook&logoColor=blue&labelColor=white)](https://m.facebook.com/Almfarka70) </br>
-[![](https://img.shields.io/reddit/user-karma/link/kklmfir?color=white&label=reddit&logo=reddit&style=social)](http://reddit.com/u/kklmfir) </br>
-[![](https://img.shields.io/badge/Telegram-blue?logo=Telegram&logoColor=blue&labelColor=white)](https://t.me/kklmfir) </br>
+## Aturan tautan
+
+Supaya pengunjung tidak terlempar antar-alamat:
+
+1. Semua tautan internal **relatif** (`#profile`, `#contacts`, `style.css`, …).
+   Jangan pernah menulis `https://almerkeefi.my.id/#profile` atau URL mirror
+   absolut di dalam halaman.
+2. Metadata yang memang wajib absolut (`canonical`, `og:url`, sitemap) hanya
+   boleh menunjuk ke domain utama.
+3. `script.js` punya *self-link guard* yang mengubah tautan absolut ke salah
+   satu mirror menjadi tautan relatif saat halaman dimuat — jaring pengaman,
+   bukan alasan untuk menulis URL absolut.
+
+## Analytics
+
+`vercel-analytics.js` memuat `/_vercel/insights/script.js` milik Vercel setelah
+probe `HEAD` berhasil. Di GitHub Pages endpoint itu 404, sehingga loader berhenti
+diam-diam (tanpa error console). Tidak ada `node_modules` yang perlu di-deploy.
+
+## Struktur
+
+```
+index.html            halaman tunggal (semua seksi)
+style.css             design token + layout + komponen + responsif
+script.js             drawer mobile, scroll spy, self-link guard, back-to-top
+vercel-analytics.js   loader analytics
+robots.txt            aturan crawler + deklarasi sitemap
+sitemap.xml           peta situs (domain utama)
+favicon.svg           ikon situs
+```
+
+## Menjalankan lokal
+
+```bash
+python -m http.server 8080
+# buka http://localhost:8080/
+```
+
+## Kontak
+
+- GitHub: <https://github.com/Kklmfir/>
+- Email: almerkeefi@gmail.com
+

@@ -110,6 +110,42 @@
   }
 
   /* ------------------------------------------------------------------------
+     Self-link guard
+     ------------------------------------------------------------------------
+     Situs ini disajikan dari tiga host berbeda (domain utama, Vercel, GitHub
+     Pages). Tautan internal wajib relatif agar pengunjung tidak terlempar ke
+     host lain saat mengklik nama/nav. Guard ini menormalkan tautan absolut
+     yang menunjuk ke mirror menjadi tautan relatif, sehingga perubahan di masa
+     depan tidak diam-diam memindahkan host pengunjung.
+     ------------------------------------------------------------------------ */
+  var MIRROR_HOSTS = ["almerkeefi.my.id", "almerkeefi.vercel.app", "kklmfir.github.io"];
+
+  function normalizeSelfLinks() {
+    var anchors = document.querySelectorAll('a[href^="http"]');
+
+    Array.prototype.forEach.call(anchors, function (anchor) {
+      var url;
+      try {
+        url = new URL(anchor.href, window.location.href);
+      } catch (error) {
+        return;
+      }
+
+      if (url.host !== window.location.host && MIRROR_HOSTS.indexOf(url.host) === -1) {
+        return;
+      }
+
+      if (url.pathname !== "/" && url.pathname !== "/index.html") {
+        return;
+      }
+
+      anchor.setAttribute("href", (url.hash || "#top"));
+    });
+  }
+
+  normalizeSelfLinks();
+
+  /* ------------------------------------------------------------------------
      Scroll spy
      ------------------------------------------------------------------------ */
   function updateActiveLink() {

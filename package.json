@@ -1,7 +1,7 @@
 {
   "name": "kklmfir-portfolio",
   "version": "1.0.0",
-  "description": "My personal website - kklmfir.github.io",
+  "description": "Portofolio Keefi Almer Firdaus — domain utama: almerkeefi.my.id",
   "type": "module",
   "scripts": {
     "test": "echo \"No tests specified\" && exit 0"
@@ -10,14 +10,14 @@
     "type": "git",
     "url": "git+https://github.com/Kklmfir/kklmfir.github.io.git"
   },
-  "keywords": ["portfolio", "personal-website"],
+  "keywords": [
+    "portfolio",
+    "personal-website"
+  ],
   "author": "Kklmfir",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/Kklmfir/kklmfir.github.io/issues"
   },
-  "homepage": "https://github.com/Kklmfir/kklmfir.github.io#readme",
-  "dependencies": {
-    "@vercel/analytics": "^2.0.1"
-  }
+  "homepage": "https://almerkeefi.my.id/"
 }
