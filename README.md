@@ -22,6 +22,39 @@ Supaya pengunjung tidak terlempar antar-alamat:
    satu mirror menjadi tautan relatif saat halaman dimuat — jaring pengaman,
    bukan alasan untuk menulis URL absolut.
 
+## Bahasa (ID / EN)
+
+Teks Indonesia adalah default di HTML, jadi halaman tetap terbaca penuh tanpa
+JavaScript. `i18n.js` menerjemahkan lewat atribut `data-i18n`,
+`data-i18n-html`, `data-i18n-content` (meta), dan `data-i18n-aria`.
+
+Aturan pemilihan bahasa:
+
+| Sinyal | Hasil |
+| --- | --- |
+| Pilihan manual pengunjung (`localStorage`) | selalu menang |
+| Di Indonesia **atau** bahasa browser Indonesia | Indonesia |
+| Bukan Indonesia **dan** bahasa browser bukan Indonesia | Inggris |
+
+Negara IP diambil dari `ipwho.is` (CORS terbuka, di-cache per sesi). Kalau lokasi
+tidak terdeteksi, bahasa browser dipakai; tanpa sinyal apa pun jatuh ke Inggris.
+Tombol bahasa ada di kanan navigasi (desktop) dan di samping tombol menu (mobile).
+
+Menambah teks baru: tambahkan kunci di **kedua** bahasa pada `translations.js`,
+lalu beri `data-i18n="kunci"` pada elemen. `node -e` cek cepat keseimbangan kunci:
+
+```bash
+node -e "global.window={};require('./translations.js');const d=window.PORTFOLIO_I18N;const a=Object.keys(d.id),b=Object.keys(d.en);console.log(a.length,b.length,a.filter(k=>!(k in d.en)),b.filter(k=>!(k in d.id)))"
+```
+
+## Lapisan blur
+
+Semua nilai terkumpul sebagai token di `style.css` (`--header-alpha`,
+`--header-blur`, `--drawer-alpha`, `--drawer-blur`, `--btt-alpha`, `--btt-blur`).
+Angka opasitas yang dipakai: header **80%**, drawer **87,5%**, tombol kembali ke
+atas **55%**. Blur-nya sendiri (`backdrop-filter`) tetap penuh; opasitas hanya
+mengatur seberapa pekat lapisan warna di atas konten yang diburamkan.
+
 ## Analytics
 
 `vercel-analytics.js` memuat `/_vercel/insights/script.js` milik Vercel dengan
