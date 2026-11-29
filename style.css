@@ -4,7 +4,16 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Design tokens (palet dipertahankan dari versi sebelumnya)
+   1. Design tokens — mode gelap (default) & mode terang
+
+   Palet terang memakai skala abu-abu yang sama dari Bootstrap (yang menjadi
+   sumber palet gelap ini), hanya dibalik urutannya. Setiap pasangan teks/latar
+   sudah diukur kontrasnya: teks minimal 4.5:1, border minimal 3:1.
+
+   Tema dipilih lewat atribut data-theme pada <html>:
+     (tidak ada)      -> ikut prefers-color-scheme perangkat
+     data-theme=dark  -> pengunjung memilih gelap
+     data-theme=light -> pengunjung memilih terang
    -------------------------------------------------------------------------- */
 :root {
   color-scheme: dark;
@@ -19,6 +28,17 @@
   --color-text: #e9ecef;
   --color-highlight: #f8f9fa;
 
+  /* Warna lapisan transparan diturunkan dari token di atas supaya tema
+     terang tidak perlu mendefinisikan ulang setiap rgba(). */
+  --tint: 33, 37, 41;
+  --tint-surface: 52, 58, 64;
+  --tint-raised: 73, 80, 87;
+  --tint-border: 108, 117, 125;
+  --backdrop: 0, 0, 0;
+  --backdrop-alpha: 0.55;
+  --hero-glow: rgba(52, 58, 64, 1);
+  --shadow-color: rgba(0, 0, 0, 0.28);
+
   --font-display: Georgia, Cambria, "Times New Roman", serif;
   --font-body: Cambria, Georgia, serif;
   --font-ui: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -32,7 +52,7 @@
   --container: 1080px;
   --gutter: clamp(1.15rem, 5vw, 2.5rem);
 
-  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.28);
+  --shadow-soft: 0 12px 32px var(--shadow-color);
   --transition: 180ms ease;
 
   /* Tingkat "blur" = opasitas lapisan + radius backdrop-filter.
@@ -45,7 +65,76 @@
   --btt-alpha: 0.55;
   --btt-blur: 10px;
 
-  --focus-ring: 2px solid var(--color-border);
+  --focus-ring: 2px solid var(--color-text-muted);
+
+  --duration-theme: 240ms;
+
+  /* Warna bilah browser dan tema formulir mengikuti tema aktif */
+  --theme-color: #212529;
+}
+
+/* Terang: skala yang sama, urutan dibalik (#f8f9fa sebagai latar). */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-background: #f8f9fa;
+  --color-surface: #e9ecef;
+  --color-surface-raised: #dee2e6;
+  --color-border-strong: #6c757d;
+  --color-text-muted: #5c636a;
+  --color-border: #ced4da;
+  --color-text-soft: #495057;
+  --color-text: #343a40;
+  --color-highlight: #212529;
+
+  --tint: 248, 249, 250;
+  --tint-surface: 233, 236, 239;
+  --tint-raised: 222, 226, 230;
+  --tint-border: 108, 117, 125;
+  --backdrop: 33, 37, 41;
+  --backdrop-alpha: 0.38;
+  --hero-glow: rgba(233, 236, 239, 1);
+  --shadow-color: rgba(33, 37, 41, 0.14);
+  --theme-color: #f8f9fa;
+}
+
+/* Kalau pengunjung belum memilih (belum ada data-theme), ikuti perangkat. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+
+    --color-background: #f8f9fa;
+    --color-surface: #e9ecef;
+    --color-surface-raised: #dee2e6;
+    --color-border-strong: #6c757d;
+    --color-text-muted: #5c636a;
+    --color-border: #ced4da;
+    --color-text-soft: #495057;
+    --color-text: #343a40;
+    --color-highlight: #212529;
+
+    --tint: 248, 249, 250;
+    --tint-surface: 233, 236, 239;
+    --tint-raised: 222, 226, 230;
+    --tint-border: 108, 117, 125;
+    --backdrop: 33, 37, 41;
+    --backdrop-alpha: 0.38;
+    --hero-glow: rgba(233, 236, 239, 1);
+    --shadow-color: rgba(33, 37, 41, 0.14);
+    --theme-color: #f8f9fa;
+  }
+}
+
+/* Transisi halus saat tema berganti, dimatikan untuk yang mengurangi gerak. */
+:root[data-theme-transition] body,
+:root[data-theme-transition] .card,
+:root[data-theme-transition] .chip,
+:root[data-theme-transition] .contact-icon,
+:root[data-theme-transition] .site-header::before,
+:root[data-theme-transition] .site-nav {
+  transition: background-color var(--duration-theme) ease,
+    color var(--duration-theme) ease,
+    border-color var(--duration-theme) ease;
 }
 
 /* --------------------------------------------------------------------------
@@ -160,7 +249,7 @@ svg {
 }
 
 ::selection {
-  background: var(--color-border);
+  background: var(--color-text);
   color: var(--color-background);
 }
 
@@ -246,7 +335,7 @@ main:focus {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: rgba(33, 37, 41, var(--header-alpha));
+  background: rgba(var(--tint), var(--header-alpha));
   -webkit-backdrop-filter: blur(var(--header-blur)) saturate(130%);
   backdrop-filter: blur(var(--header-blur)) saturate(130%);
   transition: background-color 240ms ease;
@@ -254,7 +343,7 @@ main:focus {
 
 .site-header.is-scrolled {
   border-bottom-color: var(--color-surface-raised);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 12px 30px var(--shadow-color);
 }
 
 .header-inner > * {
@@ -267,6 +356,23 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
+}
+
+/* Grup kontrol kanan: navigasi, pengalih bahasa, tombol tema.
+   Dirapatkan ke tepi kanan header, tanpa celah menggantung. */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-left: auto;
+}
+
+/* Header memakai lebar penuh layar dengan gutter yang sama seperti mobile,
+   jadi merek menempel kiri dan kontrol menempel kanan — tidak lagi
+   menggantung di tepi kolom konten yang sempit (1080px). */
+.site-header .container {
+  max-width: none;
+  padding-inline: var(--gutter);
 }
 
 .brand {
@@ -422,7 +528,7 @@ main:focus {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(var(--backdrop), var(--backdrop-alpha));
   opacity: 0;
   visibility: hidden;
   transition: opacity 240ms ease, visibility 240ms ease;
@@ -479,6 +585,67 @@ main:focus {
 }
 
 /* --------------------------------------------------------------------------
+   4c. Tombol tema (gelap / terang / ikut perangkat)
+   -------------------------------------------------------------------------- */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-highlight);
+}
+
+.theme-toggle__icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  position: absolute;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+/* Hanya ikon untuk mode aktif yang tampil */
+.theme-toggle__icon {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.theme-toggle[data-theme-mode="auto"] .theme-toggle__icon--auto,
+.theme-toggle[data-theme-mode="light"] .theme-toggle__icon--light,
+.theme-toggle[data-theme-mode="dark"] .theme-toggle__icon--dark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Saat mode auto, tampilkan ikon untuk tema yang sedang tampil
+   (matahari saat perangkat terang, bulan saat gelap). */
+:root[data-theme-resolved="light"] .theme-toggle[data-theme-mode="auto"] .theme-toggle__icon--auto,
+:root[data-theme-resolved="dark"] .theme-toggle[data-theme-mode="auto"] .theme-toggle__icon--auto {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+:root[data-theme-resolved="light"] .theme-toggle[data-theme-mode="auto"] .theme-toggle__icon--light,
+:root[data-theme-resolved="dark"] .theme-toggle[data-theme-mode="auto"] .theme-toggle__icon--dark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* --------------------------------------------------------------------------
    5. Hero
    -------------------------------------------------------------------------- */
 .hero {
@@ -488,7 +655,7 @@ main:focus {
   min-height: calc(100svh - var(--header-height));
   padding-block: clamp(2.75rem, 7vh, 5rem);
   background:
-    radial-gradient(120% 110% at 50% 0%, var(--color-surface) 0%, var(--color-background) 58%);
+    radial-gradient(120% 110% at 50% 0%, var(--hero-glow) 0%, var(--color-background) 58%);
   scroll-margin-top: var(--header-height);
 }
 
@@ -513,7 +680,7 @@ main:focus {
   font-size: clamp(1.35rem, 3vw, 1.7rem);
   font-weight: 700;
   letter-spacing: 0.08em;
-  box-shadow: 0 0 0 8px rgba(73, 80, 87, 0.35);
+  box-shadow: 0 0 0 8px rgba(var(--tint-raised), 0.35);
 }
 
 .hero-eyebrow {
@@ -625,7 +792,7 @@ main:focus {
   padding: 0.4rem 0.9rem;
   border: 1px solid var(--color-surface-raised);
   border-radius: var(--radius-pill);
-  background: rgba(52, 58, 64, 0.65);
+  background: rgba(var(--tint-surface), 0.65);
   color: var(--color-text-muted);
   font-family: var(--font-ui);
   font-size: 0.8rem;
@@ -705,7 +872,7 @@ main:focus {
   border: 1px solid var(--color-surface-raised);
   border-radius: var(--radius-lg);
   background:
-    linear-gradient(180deg, rgba(52, 58, 64, 0.9) 0%, rgba(52, 58, 64, 0.55) 100%);
+    linear-gradient(180deg, rgba(var(--tint-surface), 0.9) 0%, rgba(var(--tint-surface), 0.55) 100%);
   text-align: center;
 }
 
@@ -810,13 +977,13 @@ main:focus {
   width: 3rem;
   height: 3rem;
   padding: 0;
-  border: 1px solid rgba(108, 117, 125, 0.6);
+  border: 1px solid rgba(var(--tint-border), 0.6);
   border-radius: 50%;
-  background: rgba(52, 58, 64, var(--btt-alpha));
+  background: rgba(var(--tint-surface), var(--btt-alpha));
   -webkit-backdrop-filter: blur(var(--btt-blur)) saturate(120%);
   backdrop-filter: blur(var(--btt-blur)) saturate(120%);
   color: var(--color-highlight);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 6px 18px var(--shadow-color);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -859,10 +1026,10 @@ main:focus {
     border-left: 1px solid var(--color-surface-raised);
     /* Drawer semi-tembus pandang, 87.5% — tidak setebal sebelumnya tapi tetap
        terbaca di atas konten yang bergulir. */
-    background: rgba(52, 58, 64, var(--drawer-alpha));
+    background: rgba(var(--tint-surface), var(--drawer-alpha));
     -webkit-backdrop-filter: blur(var(--drawer-blur)) saturate(125%);
     backdrop-filter: blur(var(--drawer-blur)) saturate(125%);
-    box-shadow: -18px 0 40px rgba(0, 0, 0, 0.35);
+    box-shadow: -18px 0 40px var(--shadow-color);
     overflow-y: auto;
     overscroll-behavior: contain;
     transform: translateX(100%);

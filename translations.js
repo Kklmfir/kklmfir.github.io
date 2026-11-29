@@ -69,7 +69,11 @@ window.PORTFOLIO_I18N = {
 
     "lang.group": "Pilih bahasa",
     "lang.switchTo": "Ganti ke bahasa Inggris",
-    "lang.current": "Bahasa Indonesia aktif"
+    "lang.current": "Bahasa Indonesia aktif",
+
+    "theme.auto": "Tema: ikut perangkat",
+    "theme.light": "Tema: terang",
+    "theme.dark": "Tema: gelap"
   },
 
   en: {
@@ -136,6 +140,10 @@ window.PORTFOLIO_I18N = {
 
     "lang.group": "Select language",
     "lang.switchTo": "Switch to Indonesian",
-    "lang.current": "English active"
+    "lang.current": "English active",
+
+    "theme.auto": "Theme: follow device",
+    "theme.light": "Theme: light",
+    "theme.dark": "Theme: dark"
   }
 };
