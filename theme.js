@@ -1,17 +1,19 @@
 /* ==========================================================================
-   Keefi Almer Firdaus — pengalih tema (gelap / terang / ikut perangkat)
+   Keefi Almer Firdaus — pengalih tema (ikut perangkat / terang / gelap)
+
+   Tiga tombol terpisah, bukan satu tombol siklus: mode aktif selalu terlihat
+   (aria-pressed + latar tombol) dan "ikut perangkat" punya ikon sendiri
+   sehingga tidak pernah tampak sama dengan mode gelap/terang.
 
    Urutan keputusan:
    1. Pilihan manual pengunjung (localStorage "portfolio-theme") menang.
-   2. Tanpa pilihan: ikut prefers-color-scheme perangkat, dan berubah otomatis
+   2. Tanpa pilihan: ikut prefers-color-scheme perangkat, dan ikut berubah
       kalau pengaturan perangkat diubah saat halaman terbuka.
 
-   Nilai yang dipakai pada <html data-theme>:
-     (atribut dihapus) -> auto, CSS memakai media query
-     "dark" / "light"  -> pilihan eksplisit
-
-   Skrip ini juga menyetel <meta name="theme-color"> supaya bilah browser
-   (Android/iOS) ikut warna tema yang sedang aktif.
+   Nilai pada <html>:
+     data-theme dihapus      -> auto, CSS memakai media query
+     data-theme="dark|light" -> pilihan eksplisit
+     data-theme-resolved     -> tema yang benar-benar tampil (auto terpecahkan)
    ========================================================================== */
 (function () {
   "use strict";
@@ -22,7 +24,7 @@
 
   var root = document.documentElement;
   var media = window.matchMedia("(prefers-color-scheme: light)");
-  var button = null;
+  var buttons = [];
   var currentMode = "auto";
 
   function isMode(value) {
@@ -69,13 +71,6 @@
     meta.setAttribute("content", THEME_COLORS[theme] || THEME_COLORS.dark);
   }
 
-  function label(mode) {
-    var dict = (window.PORTFOLIO_I18N && window.PORTFOLIO_I18N[
-      root.getAttribute("data-lang") === "en" ? "en" : "id"
-    ]) || {};
-    return dict["theme." + mode] || mode;
-  }
-
   function paint(mode, animate) {
     currentMode = mode;
 
@@ -94,12 +89,12 @@
     syncMetaColor(theme);
     root.setAttribute("data-theme-resolved", theme);
 
-    if (button) {
-      button.setAttribute("data-theme-mode", mode);
-      button.setAttribute("aria-pressed", mode === "auto" ? "false" : "true");
-      button.setAttribute("aria-label", label(mode));
-      button.setAttribute("title", label(mode));
-    }
+    // Tandai tombol yang aktif. aria-label/title sudah ditangani i18n.js
+    // lewat data-i18n-aria, jadi di sini cukup statusnya.
+    buttons.forEach(function (btn) {
+      var isActive = btn.getAttribute("data-theme-set") === mode;
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+    });
 
     if (animate) {
       // Paksa hitung gaya sekali, lalu lepas agar klik berikutnya tidak
@@ -121,17 +116,16 @@
     paint(mode, animate);
   }
 
-  function cycle() {
-    // auto -> gelap -> terang -> auto
-    var next = { auto: "dark", dark: "light", light: "auto" }[currentMode] || "auto";
-    apply(next, true, true);
-  }
-
   function bind() {
-    button = document.getElementById("themeToggle");
-    if (button) {
-      button.addEventListener("click", cycle);
-    }
+    buttons = Array.prototype.slice.call(
+      document.querySelectorAll("[data-theme-set]")
+    );
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        apply(btn.getAttribute("data-theme-set"), true, true);
+      });
+    });
 
     // Ikuti perubahan pengaturan perangkat selama pengunjung belum memilih.
     var onChange = function () {
@@ -149,15 +143,13 @@
 
   function init() {
     bind();
-    apply(readStored() || "auto", false, false);
 
-    // Label tombol ikut berubah saat bahasa diganti.
-    window.addEventListener("portfolio:langchange", function () {
-      if (button) {
-        button.setAttribute("aria-label", label(currentMode));
-        button.setAttribute("title", label(currentMode));
-      }
-    });
+    // Penanda awal untuk CSS sebelum tombol sempat dipasangi status.
+    if (!root.hasAttribute("data-theme-resolved")) {
+      root.setAttribute("data-theme-resolved", media.matches ? "light" : "dark");
+    }
+
+    apply(readStored() || "auto", false, false);
   }
 
   if (document.readyState === "loading") {

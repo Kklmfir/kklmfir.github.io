@@ -585,64 +585,51 @@ main:focus {
 }
 
 /* --------------------------------------------------------------------------
-   4c. Tombol tema (gelap / terang / ikut perangkat)
+   4c. Pengalih tema (ikut perangkat / terang / gelap)
+
+   Tiga tombol terpisah, bukan satu tombol siklus: pengunjung melihat langsung
+   mode mana yang aktif, dan "ikut perangkat" punya ikon sendiri sehingga tidak
+   tertukar dengan mode terang/gelap.
    -------------------------------------------------------------------------- */
-.theme-toggle {
-  position: relative;
+.theme-switch {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 2.35rem;
-  height: 2.35rem;
+  gap: 0.1rem;
   flex: 0 0 auto;
-  padding: 0;
+  padding: 0.15rem;
   border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+}
+
+.theme-switch__btn {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
   background: transparent;
   color: var(--color-text-muted);
   cursor: pointer;
-  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+  transition: color var(--transition), background-color var(--transition);
 }
 
-.theme-toggle:hover,
-.theme-toggle:focus-visible {
-  border-color: var(--color-border);
+.theme-switch__btn:hover,
+.theme-switch__btn:focus-visible {
   background: var(--color-surface);
   color: var(--color-highlight);
 }
 
-.theme-toggle__icon {
-  width: 1.05rem;
-  height: 1.05rem;
-  position: absolute;
-  transition: opacity 180ms ease, transform 180ms ease;
+.theme-switch__btn[aria-pressed="true"] {
+  background: var(--color-surface-raised);
+  color: var(--color-highlight);
 }
 
-/* Hanya ikon untuk mode aktif yang tampil */
-.theme-toggle__icon {
-  opacity: 0;
-  transform: scale(0.7);
-}
-
-.theme-toggle[data-theme-mode="auto"] .theme-toggle__icon--auto,
-.theme-toggle[data-theme-mode="light"] .theme-toggle__icon--light,
-.theme-toggle[data-theme-mode="dark"] .theme-toggle__icon--dark {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Saat mode auto, tampilkan ikon untuk tema yang sedang tampil
-   (matahari saat perangkat terang, bulan saat gelap). */
-:root[data-theme-resolved="light"] .theme-toggle[data-theme-mode="auto"] .theme-toggle__icon--auto,
-:root[data-theme-resolved="dark"] .theme-toggle[data-theme-mode="auto"] .theme-toggle__icon--auto {
-  opacity: 0;
-  transform: scale(0.7);
-}
-
-:root[data-theme-resolved="light"] .theme-toggle[data-theme-mode="auto"] .theme-toggle__icon--light,
-:root[data-theme-resolved="dark"] .theme-toggle[data-theme-mode="auto"] .theme-toggle__icon--dark {
-  opacity: 1;
-  transform: scale(1);
+.theme-switch__icon {
+  width: 1rem;
+  height: 1rem;
 }
 
 /* --------------------------------------------------------------------------

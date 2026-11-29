@@ -73,7 +73,8 @@ window.PORTFOLIO_I18N = {
 
     "theme.auto": "Tema: ikut perangkat",
     "theme.light": "Tema: terang",
-    "theme.dark": "Tema: gelap"
+    "theme.dark": "Tema: gelap",
+    "theme.group": "Pilih tema"
   },
 
   en: {
@@ -144,6 +145,7 @@ window.PORTFOLIO_I18N = {
 
     "theme.auto": "Theme: follow device",
     "theme.light": "Theme: light",
-    "theme.dark": "Theme: dark"
+    "theme.dark": "Theme: dark",
+    "theme.group": "Select theme"
   }
 };

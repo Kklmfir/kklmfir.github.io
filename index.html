@@ -120,23 +120,34 @@
           </ul>
         </nav>
 
-        <!-- Tombol tema: gelap / terang / ikut perangkat -->
-        <button class="theme-toggle" id="themeToggle" type="button"
-                aria-pressed="false" data-theme-mode="auto" aria-label="Ganti tema">
-          <svg class="theme-toggle__icon theme-toggle__icon--auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/>
-          </svg>
-          <svg class="theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
-            <path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"
-                  fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <svg class="theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.7 8.7 0 1 0 11.1 11.1Z"
-                  fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-          </svg>
-        </button>
+        <!-- Tombol tema: 3 mode dengan ikon berbeda supaya mode yang sedang
+             aktif selalu terbaca, termasuk "ikut perangkat". -->
+        <div class="theme-switch" role="group" data-i18n-aria="theme.group" aria-label="Pilih tema">
+          <button class="theme-switch__btn" type="button" data-theme-set="auto"
+                  data-i18n-aria="theme.auto" aria-label="Tema: ikut perangkat" aria-pressed="true" title="Tema: ikut perangkat">
+            <svg class="theme-switch__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="2.6" y="3.6" width="18.8" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M12 3.6v13" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M12 3.6h7.4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H12Z" fill="currentColor" opacity="0.4"/>
+              <path d="M8 20.4h8M12 16.6v3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="theme-switch__btn" type="button" data-theme-set="light"
+                  data-i18n-aria="theme.light" aria-label="Tema: terang" aria-pressed="false" title="Tema: terang">
+            <svg class="theme-switch__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
+              <path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"
+                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="theme-switch__btn" type="button" data-theme-set="dark"
+                  data-i18n-aria="theme.dark" aria-label="Tema: gelap" aria-pressed="false" title="Tema: gelap">
+            <svg class="theme-switch__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.7 8.7 0 1 0 11.1 11.1Z"
+                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
 
         <!-- Pengalih bahasa: di kanan navigasi pada desktop, di samping tombol
              menu pada mobile (di luar drawer agar bisa diakses tanpa membuka menu). -->
