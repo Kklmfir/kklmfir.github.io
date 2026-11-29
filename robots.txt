@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# Alamat utama portofolio. Host mirror (almerkeefi.vercel.app,
-# kklmfir.github.io) menyajikan berkas yang sama dan menandai alamat utama
-# sebagai canonical, sehingga tidak perlu diindeks terpisah.
+# Semua alamat boleh diindeks (domain utama, Vercel, GitHub Pages).
+# `rel="canonical"` di setiap halaman menandai alamat utama sebagai versi
+# resmi, jadi mesin pencari tetap menggabungkan sinyalnya ke sana.
 Sitemap: https://almerkeefi.my.id/sitemap.xml

@@ -22,7 +22,7 @@
     };
 
   // Host yang jelas bukan Vercel (GitHub Pages, localhost) dilewati tanpa
-  // request sama sekali; host lain diverifikasi lewat probe HEAD.
+  // request sama sekali.
   var isKnownNonVercel =
     /\.github\.io$/i.test(window.location.hostname) ||
     /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname) ||
@@ -32,31 +32,23 @@
     return;
   }
 
-  function inject() {
-    if (document.querySelector("script[data-vercel-insights]")) {
-      return;
-    }
-
-    var script = document.createElement("script");
-    script.src = SRC;
-    script.defer = true;
-    script.setAttribute("data-vercel-insights", "");
-    document.head.appendChild(script);
-  }
-
-  // Probe dulu supaya host non-Vercel lain tidak menghasilkan 404 di console.
-  if (typeof fetch !== "function") {
-    inject();
+  if (document.querySelector("script[data-vercel-insights]")) {
     return;
   }
 
-  fetch(SRC, { method: "HEAD", cache: "no-store" })
-    .then(function (response) {
-      if (response && response.ok) {
-        inject();
-      }
-    })
-    .catch(function () {
-      // Diamkan: analytics bersifat opsional.
-    });
+  // Satu GET saja: dulu ada probe HEAD lalu GET, dua request untuk satu berkas.
+  var script = document.createElement("script");
+  script.src = SRC;
+  script.defer = true;
+  script.setAttribute("data-vercel-insights", "");
+
+  // Analitik opsional: kalau endpoint tidak ada (host lain, atau fitur analytics
+  // dijeda di dashboard), buang tag-nya tanpa mengganggu halaman.
+  script.onerror = function () {
+    if (script.parentNode) {
+      script.parentNode.removeChild(script);
+    }
+  };
+
+  document.head.appendChild(script);
 })();

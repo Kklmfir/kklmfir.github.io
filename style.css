@@ -50,6 +50,34 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--color-border-strong) var(--color-background);
+  scrollbar-width: thin;
+}
+
+/* Scrollbar disamakan dengan palet gelap di Chromium/Edge/Safari.
+   Sebelumnya hanya mengandalkan color-scheme, sehingga di beberapa browser
+   thumb-nya tetap terang dan memecah tema. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--color-background);
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-background);
 }
 
 body {
@@ -797,9 +825,9 @@ main:focus {
     padding-inline: 0.8rem;
     color: var(--color-text-muted);
     font-family: var(--font-ui);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 

@@ -24,9 +24,23 @@ Supaya pengunjung tidak terlempar antar-alamat:
 
 ## Analytics
 
-`vercel-analytics.js` memuat `/_vercel/insights/script.js` milik Vercel setelah
-probe `HEAD` berhasil. Di GitHub Pages endpoint itu 404, sehingga loader berhenti
-diam-diam (tanpa error console). Tidak ada `node_modules` yang perlu di-deploy.
+`vercel-analytics.js` memuat `/_vercel/insights/script.js` milik Vercel dengan
+satu request saja (tanpa probe `HEAD`). Host yang jelas non-Vercel
+(`*.github.io`, localhost) dilewati tanpa request; kegagalan muat di host lain
+ditangani lewat `onerror`. Tidak ada `node_modules` yang perlu di-deploy.
+
+## Preview sosial (Open Graph)
+
+`og-image.png` (1200×630) dipakai semua platform lewat `og:image` dan
+`twitter:image`. Semua teks di dalamnya sengaja dibatasi ≤ 590 px dari pusat
+supaya tetap utuh saat WhatsApp/Instagram memotong gambar ke 1:1 (630×630).
+Skrip pembuatnya: `tools/make-og-image.py`.
+
+Setelah mengubah metadata, paksa platform mengambil ulang cache:
+
+- Facebook/LinkedIn/WhatsApp: <https://developers.facebook.com/tools/debug/>
+- Twitter/X: <https://cards-dev.twitter.com/validator>
+- Telegram: kirim ulang link ke `@WebpageBot`
 
 ## Struktur
 
@@ -37,7 +51,10 @@ script.js             drawer mobile, scroll spy, self-link guard, back-to-top
 vercel-analytics.js   loader analytics
 robots.txt            aturan crawler + deklarasi sitemap
 sitemap.xml           peta situs (domain utama)
+og-image.png          gambar preview sosial 1200x630
+apple-touch-icon.png  ikon iOS 180x180
 favicon.svg           ikon situs
+tools/make-og-image.py  generator og-image + apple-touch-icon
 ```
 
 ## Menjalankan lokal

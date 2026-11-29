@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Hanya alamat utama yang didaftarkan. Mirror (almerkeefi.vercel.app,
+     kklmfir.github.io) tetap boleh dirayapi; canonical di setiap halaman
+     yang menggabungkan sinyalnya ke alamat utama. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://almerkeefi.my.id/</loc>
